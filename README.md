@@ -1,9 +1,13 @@
 # YapFast converted plugins (API 1 / WASM → API 2 / QuickJS)
 
-Hand-converted copies of YapFast plugins, ported from the old Rust/WASM
-(API 1) builds to the new QuickJS system (API 2, `plugin.js` +
-`yapfast-plugin.json` with `"api": 2`). Each folder is self-contained and
-installs by folder: **Settings → Plugins → Add → from folder** (or
+AI-translated copies of YapFast plugins, translated from the old Rust/WASM
+(API 1) sources to the new QuickJS system (API 2, `plugin.js` +
+`yapfast-plugin.json` with `"api": 2`) by an AI assistant (Muse Ember) on
+behalf of the repo owner — not hand-converted. Behaviour was matched to the
+originals and verified against them, but treat these as AI translations:
+review before trusting, and prefer upstream releases where they exist.
+
+Each folder is self-contained and installs by folder: **Settings → Plugins → Add → from folder** (or
 *Load development folder*), then enable it. Settings and storage from the
 API 1 install carry over — plugin ids are unchanged.
 
