@@ -1,0 +1,21 @@
+[package]
+name = "yapfast-pinned-servers"
+version = "0.1.1"
+edition = "2021"
+description = "Pinned Servers: a second server bar for Yapfast, for the servers you pin to it"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Build against the PDK vendored in the sibling yapfast-deck checkout.
+yapfast-pdk = { version = "0.1", path = "../yapfast-deck/pdk/rust" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+
+[workspace]

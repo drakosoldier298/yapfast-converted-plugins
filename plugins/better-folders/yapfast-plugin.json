@@ -1,0 +1,138 @@
+{
+  "api": 2,
+  "id": "io.github.yapfast-ports.better-folders",
+  "name": "Better Folders",
+  "version": "1.1.0",
+  "description": "Shows the servers of an open folder in a column of their own beside the server rail, with the folder's icon over them and the rail's own unread dots and mention counts, and adds the folder tweaks: close the other folders when one opens, open a server's folder as you switch to it, close it as you pick a server, close them all when you leave for a server outside any or go home, and a badge with how many servers a folder holds. Right-click a folder to move it up or down in the column; the order is kept. A port of BetterFolders (Vencord, Equicord) and ServerFolders (BetterDiscord).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/yapfast/plugins/tree/main/packages/better-folders",
+  "source": "https://github.com/yapfast/plugins/tree/main/packages/better-folders",
+  "script": "plugin.js",
+  "activation": {
+    "on": [
+      "startup",
+      "event:folder_toggle",
+      "event:folders_change",
+      "event:room_selected",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "ui.modify",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "h_sidebar",
+      "type": "heading",
+      "label": "The folder column"
+    },
+    {
+      "key": "sidebar",
+      "type": "bool",
+      "label": "Show an open folder's servers in a column of their own",
+      "description": "Beside the server rail, where the folder stays closed; off, folders open in the rail as usual.",
+      "default": true
+    },
+    {
+      "key": "show_folder_icon",
+      "type": "select",
+      "label": "Show the folder's icon over its servers",
+      "default": "always",
+      "options": [
+        {
+          "value": "never",
+          "label": "Never"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "more_than_one",
+          "label": "With two or more open"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "sidebar",
+          "is": true
+        }
+      },
+      "description": "Over its servers in the column: always, never, or only while more than one folder is open."
+    },
+    {
+      "key": "add_separators",
+      "type": "bool",
+      "label": "A line between the servers of different folders",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "sidebar",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_count_badge",
+      "type": "bool",
+      "label": "A badge with how many servers a folder holds",
+      "description": "On the folder's tile in the rail.",
+      "default": true
+    },
+    {
+      "key": "h_behaviour",
+      "type": "heading",
+      "label": "Opening and closing"
+    },
+    {
+      "key": "close_others",
+      "type": "bool",
+      "label": "Close the other folders when a folder opens",
+      "default": false
+    },
+    {
+      "key": "force_open",
+      "type": "bool",
+      "label": "Open a server's folder when you switch to the server",
+      "default": false
+    },
+    {
+      "key": "close_server_folder",
+      "type": "bool",
+      "label": "Close the folder when you pick a server in it",
+      "default": false
+    },
+    {
+      "key": "close_all_folders",
+      "type": "bool",
+      "label": "Close all folders when you pick a server outside any",
+      "default": false
+    },
+    {
+      "key": "close_all_home_button",
+      "type": "bool",
+      "label": "Close all folders when you go home",
+      "description": "Home is the DM list, where the home button leads.",
+      "default": false
+    }
+  ],
+  "menus": [
+    {
+      "target": "folder",
+      "label": "Move up in the folder column",
+      "action": "move_folder_up"
+    },
+    {
+      "target": "folder",
+      "label": "Move down in the folder column",
+      "action": "move_folder_down"
+    }
+  ]
+}

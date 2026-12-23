@@ -1,0 +1,101 @@
+{
+  "original": [
+    {
+      "name": "BetterFolders",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/betterFolders",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "juby",
+        "AutumnVN",
+        "Nuckyz"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "BetterFolders",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/Zerthox/BetterDiscord-Plugins/blob/7c5f6e4ad7cada88974885daf2bfaedae2658a73/dist/bd/BetterFolders.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "Zerthox"
+      ],
+      "commit": "7c5f6e4ad7cada88974885daf2bfaedae2658a73"
+    },
+    {
+      "name": "ServerFolders",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/6ed9174ed6d6e8d4938f0c927663c2156c0d11c8/Plugins/ServerFolders/ServerFolders.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "6ed9174ed6d6e8d4938f0c927663c2156c0d11c8"
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "servers",
+    "folders",
+    "organisation"
+  ],
+  "icon": {
+    "symbol": "folder",
+    "colour": "#f0b132"
+  },
+  "differs": [
+    "The folder column is Yapfast's own (ui.set_column, host round 21): the window draws an open folder's face and its servers beside the rail with the rail's own tiles, dots and mention counts, and keeps the folder closed in the rail, as the original renders a second guilds bar for the expanded folders. The plugin hears each folder toggle (folder_toggle) and lists the open folders.",
+    "Opening and closing folders goes through ui.open_folder, as the person's click would: close others, force open, close the server's folder, close all (a server outside any folder) and close all when going home follow the original's flux handlers; 'home' is the DM list, where Yapfast's home button leads.",
+    "Not ported: the sidebar animation (Yapfast's motion is the theme's) and 'keep icons' (Yapfast's closed folder tile always shows its servers' icons, which is the original's keepIcons on). BetterDiscord's folder background is the column's own folder strip.",
+    "BetterDiscord's ServerFolders: the extra column is this plugin's column, its separators are lines between folders, its folder icon is the folder's face, and its server count badge marks the folder's tile in the rail.",
+    "Local tweak: a folder's right-click menu moves it up or down in the column and the order is kept in storage. Yapfast's column entries do not drag and there is no reorder input for them yet (yapfast/yapfast#685), so the menu rows are the reorder gesture."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "BetterFolders"
+      ],
+      "BetterDiscord": [
+        "BetterFolders",
+        "ServerFolders"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "sidebar": "sidebar",
+        "closeAllFolders": "close_all_folders",
+        "closeAllHomeButton": "close_all_home_button",
+        "closeOthers": "close_others",
+        "closeServerFolder": "close_server_folder",
+        "forceOpen": "force_open",
+        "showFolderIcon": {
+          "to": "show_folder_icon",
+          "accept": "the same three choices, shorter labels"
+        },
+        "sidebarAnim": {
+          "note": "Yapfast's motion is the theme's"
+        },
+        "keepIcons": {
+          "note": "the rail's closed folder always shows its servers' icons"
+        }
+      },
+      "BetterDiscord": {
+        "general.closeOtherFolders": "close_others",
+        "general.closeTheFolder": "close_server_folder",
+        "general.forceOpenFolder": "force_open",
+        "general.showCountBadge": "show_count_badge",
+        "general.extraColumn": "sidebar",
+        "general.addSeparators": "add_separators",
+        "general.addFolderIcon": {
+          "to": "show_folder_icon",
+          "accept": "on = always"
+        },
+        "general.addFolderBackground": {
+          "note": "the column's folder strip"
+        }
+      }
+    }
+  }
+}

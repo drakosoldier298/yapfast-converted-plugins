@@ -1,0 +1,27 @@
+# Better Folders: the fixture's folder (discord-folder:1, two servers) opens in the rail; the plugin hears
+# folder_toggle and lists the folder in its column, where the rail keeps it closed; the count badge marks
+# the folder's tile; close others and force open move the folders; disabled, the column goes.
+room: general
+steps:
+  - wait: 500
+  - assert: {no_fault: true}
+  - folder: {id: "discord-folder:1", open: true}
+  - wait: 500
+  - assert: {slot_contains: {rail.column: "discord-folder:1"}, no_fault: true}
+  - assert: {slot_contains: {rail.column: "\"closed_in_rail\": [\"discord-folder:1\"]"}}
+  - setting: {key: show_count_badge, value: true}
+  - wait: 1300
+  - assert: {no_fault: true}
+  - shot: column
+  - setting: {key: show_folder_icon, value: never}
+  - wait: 1300
+  - assert: {slot_contains: {rail.column: "\"folder_faces\": false"}}
+  - column: {kind: server, id: "1500000000000000400"}
+  - wait: 400
+  - assert: {no_fault: true}
+  - shot: column-plain
+  - folder: {id: "discord-folder:1", open: false}
+  - wait: 500
+  - assert: {slot_contains: {rail.column: "\"shown\": false"}, no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

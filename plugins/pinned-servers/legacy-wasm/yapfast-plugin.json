@@ -1,0 +1,71 @@
+{
+  "api": 1,
+  "id": "com.yapfast.pinned-servers",
+  "name": "Pinned Servers",
+  "version": "0.1.1",
+  "description": "A second server bar beside the rail for your favourite servers. Right-click a server (in the rail, or its header dropdown once open) to pin it: it moves out of the main rail into the bar, and clicking its tile there opens it again. Unpin and move up/down from the same menus.",
+  "authors": ["yapfast-pinned-servers"],
+  "license": "GPL-3.0-or-later",
+  "min_yapfast": "0.5.0",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128, "storage_bytes": 262144 },
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:room_selected",
+      "event:account_ready",
+      "event:server_join",
+      "event:server_remove"
+    ]
+  },
+  "permissions": {
+    "capabilities": ["ui.modify", "servers.read", "storage"]
+  },
+  "menus": [
+    {
+      "target": "server",
+      "icon": "pin",
+      "label": "Pin to pinned bar",
+      "action": "pin_server"
+    },
+    {
+      "target": "server",
+      "icon": "pin-off",
+      "label": "Unpin from pinned bar",
+      "action": "unpin_server"
+    },
+    {
+      "target": "server",
+      "label": "Move up in pinned bar",
+      "action": "move_up"
+    },
+    {
+      "target": "server",
+      "label": "Move down in pinned bar",
+      "action": "move_down"
+    },
+    {
+      "target": "server_header",
+      "icon": "pin",
+      "label": "Pin to pinned bar",
+      "action": "pin_server"
+    },
+    {
+      "target": "server_header",
+      "icon": "pin-off",
+      "label": "Unpin from pinned bar",
+      "action": "unpin_server"
+    },
+    {
+      "target": "server_header",
+      "label": "Move up in pinned bar",
+      "action": "move_up"
+    },
+    {
+      "target": "server_header",
+      "label": "Move down in pinned bar",
+      "action": "move_down"
+    }
+  ]
+}
