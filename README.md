@@ -37,6 +37,13 @@ The built `yapfast` binary needs `yapfast-plugins` beside it and the Nix
 library path at runtime (it dlopens Wayland/X11 libraries); an AppImage
 build from the same tree works too.
 
+[`patches/002-column-drag.patch`](patches/002-column-drag.patch) lets a
+plugin column's real rows (folder faces, servers in or out of a folder)
+drag like the rail's: a drop commits as a rail drop (`FileServer`), beside
+the row it lands on or into the folder it lands in the middle of. Plugin
+`item` rows never drag. Ported from the local column-drag work
+(`Refs yapfast/yapfast#685`); includes the column-drop unit test.
+
 ## Verifying a checkout
 
 ```sh
